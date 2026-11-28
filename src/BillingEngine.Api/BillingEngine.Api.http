@@ -1,0 +1,11 @@
+@BillingEngine.Api_HostAddress = http://localhost:5275
+
+GET {{BillingEngine.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{BillingEngine.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
