@@ -71,7 +71,7 @@ BillingEngine/
 
 1. **Clone o repositório e configure as variáveis de ambiente:**
    ```bash
-   git clone [https://github.com/yanventura/billing-engine.git](https://github.com/yanventura/billing-engine.git)
+   git clone https://github.com/yanventura/billing-engine.git
    cd billing-engine
    cp .env.example .env
    ```
