@@ -1,4 +1,5 @@
 ﻿using BillingEngine.Domain.Entities;
+using BillingEngine.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace BillingEngine.Infrastructure.Persistence;
@@ -8,7 +9,7 @@ namespace BillingEngine.Infrastructure.Persistence;
 /// </summary>
 
 // Sealed class because inheritance is not allowed
-public sealed class BillingDbContext : DbContext
+public sealed class BillingDbContext : DbContext, IUnitOfWork
 {
     public BillingDbContext(DbContextOptions<BillingDbContext> options) : base(options) { }
 

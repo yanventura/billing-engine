@@ -47,5 +47,6 @@ public sealed class BillingPlanService : IBillingPlanService
 
         return MapToResponse(plan);
     }
-    private static BillingPlanResponse MapToResponse(BillingPlan plan) => new(plan.Id, plan.CustomerId, plan.Description, plan.AmountCents, plan.PaymentMethod, plan.BillingDay, plan.IsActive, plan.CreatedAt);
+    private static BillingPlanResponse MapToResponse(BillingPlan plan) => 
+        new(plan.Id, plan.CustomerId, plan.Description, plan.AmountCents, plan.PaymentMethod, plan.BillingDay, plan.IsActive, plan.CreatedAt);
 }

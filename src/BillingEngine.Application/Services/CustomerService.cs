@@ -46,5 +46,6 @@ public sealed class CustomerService : ICustomerService
         return MapToResponse(customer);
     }
 
-    private static CustomerResponse MapToResponse(Customer customer) => new(customer.Id, customer.Name, customer.Document, customer.Email, customer.CreatedAt);
+    private static CustomerResponse MapToResponse(Customer customer) => 
+        new(customer.Id, customer.Name, customer.Document, customer.Email, customer.CreatedAt);
 }

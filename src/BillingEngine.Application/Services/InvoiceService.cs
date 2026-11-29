@@ -60,5 +60,6 @@ public sealed class InvoiceService : IInvoiceService
         return invoices.Select(MapToResponse).ToList();
     }
 
-    private static InvoiceResponse MapToResponse(Invoice invoice) => new(invoice.Id, invoice.PlanId, invoice.CustomerId, invoice.AmountCents, invoice.DueDate, invoice.Status, invoice.ExternalReference, invoice.PaidAt, invoice.CreatedAt);
+    private static InvoiceResponse MapToResponse(Invoice invoice) => 
+        new(invoice.Id, invoice.PlanId, invoice.CustomerId, invoice.AmountCents, invoice.DueDate, invoice.Status, invoice.ExternalReference, invoice.PaidAt, invoice.CreatedAt);
 }
