@@ -120,7 +120,7 @@ BillingEngine/
 - [x] **Fase 1:** Scaffolding Clean Architecture e infraestrutura Docker (PostgreSQL, RabbitMQ, Redis)
 - [x] **Fase 2:** Entidades ricas de Domínio, Fluent API no EF Core e Migration inicial
 - [x] **Fase 3:** API REST (Clientes, Planos e Faturas) com tratamento global `ProblemDetails`
-- [ ] **Fase 4:** Worker agendado com Distributed Lock (Redis), Dapper e publicação no RabbitMQ
+- [x] **Fase 4:** Worker agendado com Distributed Lock (Redis), Dapper e publicação no RabbitMQ
 - [ ] **Fase 5:** Consumer de lembretes com idempotência em duas camadas, Retry (Backoff) e DLQ
 - [ ] **Fase 6:** Endpoint de Webhook de pagamento com validação HMAC-SHA256
 - [ ] **Fase 7:** Testes unitários/integração (xUnit) e Dockerfiles multi-stage para API e Worker
