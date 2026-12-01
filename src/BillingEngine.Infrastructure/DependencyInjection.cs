@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StackExchange.Redis;
+using BillingEngine.Infrastructure.Notifications;
 
 namespace BillingEngine.Infrastructure;
 
@@ -31,12 +32,15 @@ public static class DependencyInjection
         services.AddScoped<IBillingPlanRepository, BillingPlanRepository>();
         services.AddScoped<IInvoiceRepository, InvoiceRepository>();
         services.AddScoped<IInvoiceReadRepository, InvoiceReadRepository>();
+        services.AddScoped<INotificationLogRepository, NotificationLogRepository>();
+        services.AddScoped<INotificationSender, SimulatedNotificationSender>();
 
         var redisConnection = configuration.GetConnectionString("Redis");
         if (!string.IsNullOrWhiteSpace(redisConnection))
         {
             services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConnection));
             services.AddSingleton<IDistributedLockService, RedisDistributedLockService>();
+            services.AddSingleton<IIdempotencyService, RedisIdempotencyService>();
         }
 
         return services;
@@ -63,6 +67,12 @@ public static class DependencyInjection
                     h.Username(rabbitUser);
                     h.Password(rabbitPass);
                 });
+
+                // Retries transient failures 3 times with exponential backoff (2s -> 4s -> 8s) before routing to DLQ (*_error).
+                cfg.UseMessageRetry(r => r.Exponential(retryLimit: 3,
+                                                       minInterval: TimeSpan.FromSeconds(2),
+                                                       maxInterval: TimeSpan.FromSeconds(15),
+                                                       intervalDelta: TimeSpan.FromSeconds(2)));
 
                 cfg.ConfigureEndpoints(context);
             });
