@@ -1,0 +1,23 @@
+# Stage 1: Build & Publish
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
+WORKDIR /src
+
+COPY src/BillingEngine.Domain/BillingEngine.Domain.csproj src/BillingEngine.Domain/
+COPY src/BillingEngine.Application/BillingEngine.Application.csproj src/BillingEngine.Application/
+COPY src/BillingEngine.Infrastructure/BillingEngine.Infrastructure.csproj src/BillingEngine.Infrastructure/
+COPY src/BillingEngine.Worker/BillingEngine.Worker.csproj src/BillingEngine.Worker/
+
+RUN dotnet restore src/BillingEngine.Worker/BillingEngine.Worker.csproj
+
+COPY src/ src/
+RUN dotnet publish src/BillingEngine.Worker/BillingEngine.Worker.csproj -c Release -o /app/publish --no-restore
+
+# Stage 2: Minimal Runtime Image (no ASP.NET overhead needed for Worker)
+FROM mcr.microsoft.com/dotnet/runtime:11.0 AS final
+WORKDIR /app
+
+COPY --from=build /app/publish .
+
+USER $APP_UID
+
+ENTRYPOINT ["dotnet", "BillingEngine.Worker.dll"]

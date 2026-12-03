@@ -112,6 +112,7 @@ BillingEngine/
 | `POST` | `/api/v1/invoices` | Gera uma fatura vinculada a um plano ativo |
 | `GET` | `/api/v1/invoices/{id}` | Consulta fatura por ID |
 | `GET` | `/api/v1/invoices/by-customer/{customerId}` | Lista faturas de um cliente |
+| `POST` | `/api/v1/webhooks/payments` | Recebe confirmação de pagamento com validação HMAC-SHA256 |
 
 ---
 
@@ -123,4 +124,4 @@ BillingEngine/
 - [x] **Fase 4:** Worker agendado com Distributed Lock (Redis), Dapper e publicação no RabbitMQ
 - [x] **Fase 5:** Consumer de lembretes com idempotência em duas camadas, Retry (Backoff) e DLQ
 - [x] **Fase 6:** Endpoint de Webhook de pagamento com validação HMAC-SHA256
-- [ ] **Fase 7:** Testes unitários/integração (xUnit) e Dockerfiles multi-stage para API e Worker
+- [x] **Fase 7:** Testes unitários/integração (xUnit) e Dockerfiles multi-stage para API e Worker
