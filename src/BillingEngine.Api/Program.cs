@@ -1,6 +1,7 @@
 using BillingEngine.Api.Middlewares;
 using BillingEngine.Application;
 using BillingEngine.Infrastructure;
+using BillingEngine.Api.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,8 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+
+builder.Services.AddSingleton<HmacSignatureValidator>();
 
 var app = builder.Build();
 

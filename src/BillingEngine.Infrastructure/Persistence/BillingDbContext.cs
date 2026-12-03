@@ -17,7 +17,7 @@ public sealed class BillingDbContext : DbContext, IUnitOfWork
     public DbSet<BillingPlan> BillingPlans => Set<BillingPlan>();
     public DbSet<Invoice> Invoices => Set<Invoice>();
     public DbSet<NotificationLog> NotificationLogs => Set<NotificationLog>();
-    public DbSet<WebhookEvent> WebHookEvents => Set<WebhookEvent>();
+    public DbSet<WebhookEvent> WebhookEvents => Set<WebhookEvent>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

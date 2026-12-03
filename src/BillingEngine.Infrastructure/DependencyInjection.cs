@@ -17,9 +17,7 @@ namespace BillingEngine.Infrastructure;
 /// </summary>
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services,
-        IConfiguration configuration)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' was not found.");
@@ -34,6 +32,7 @@ public static class DependencyInjection
         services.AddScoped<IInvoiceReadRepository, InvoiceReadRepository>();
         services.AddScoped<INotificationLogRepository, NotificationLogRepository>();
         services.AddScoped<INotificationSender, SimulatedNotificationSender>();
+        services.AddScoped<IWebhookEventRepository, WebhookEventRepository>();
 
         var redisConnection = configuration.GetConnectionString("Redis");
         if (!string.IsNullOrWhiteSpace(redisConnection))
@@ -46,10 +45,7 @@ public static class DependencyInjection
         return services;
     }
 
-    public static IServiceCollection AddMessaging(
-        this IServiceCollection services,
-        IConfiguration configuration,
-        Action<IBusRegistrationConfigurator>? configureConsumers = null)
+    public static IServiceCollection AddMessaging(this IServiceCollection services, IConfiguration configuration, Action<IBusRegistrationConfigurator>? configureConsumers = null)
     {
         var rabbitHost = configuration["RabbitMQ:Host"] ?? "localhost";
         var rabbitUser = configuration["RabbitMQ:Username"] ?? "billing_mq";

@@ -12,4 +12,5 @@ public interface IInvoiceRepository
     Task<IReadOnlyList<Invoice>> GetByCustomerIdAsync(Guid customerId, CancellationToken cancellationToken = default);
     Task<bool> ExistsByExternalReferenceAsync(string externalReference, CancellationToken cancellationToken = default);
     Task AddAsync(Invoice invoice, CancellationToken cancellationToken = default);
+    Task<Invoice?> GetByExternalReferenceAsync(string externalReference, CancellationToken cancellationToken = default);
 }

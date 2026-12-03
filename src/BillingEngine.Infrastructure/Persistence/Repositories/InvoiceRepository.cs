@@ -27,4 +27,7 @@ public sealed class InvoiceRepository : IInvoiceRepository
 
     public async Task AddAsync(Invoice invoice, CancellationToken cancellationToken = default) =>
         await _context.Invoices.AddAsync(invoice, cancellationToken);
+
+    public Task<Invoice?> GetByExternalReferenceAsync(string externalReference, CancellationToken cancellationToken = default) =>
+        _context.Invoices.FirstOrDefaultAsync(i => i.ExternalReference == externalReference, cancellationToken);
 }
